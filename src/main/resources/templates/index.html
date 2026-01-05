@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management System</title>
+    <link th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Customer Management System</span>
+        </div>
+    </nav>
+
+    <!-- Navigation Tabs -->
+    <div class="container-fluid bg-light border-bottom mt-0">
+        <div class="container">
+            <ul class="nav nav-tabs pt-3" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab" aria-controls="dashboard" aria-selected="true">Dashboard</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="view-customer-tab" data-bs-toggle="tab" data-bs-target="#view-customer" type="button" role="tab" aria-controls="view-customer" aria-selected="false">View Customers</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="search-tab" data-bs-toggle="tab" data-bs-target="#search" type="button" role="tab" aria-controls="search" aria-selected="false">Search</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="tab-content">
+            <!-- Dashboard Tab -->
+            <div class="tab-pane fade show active" id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>Dashboard</h2>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">Add New Customer</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="addCustomerForm">
+                            <div class="mb-3">
+                                <label for="customerId" class="form-label">Customer ID</label>
+                                <input type="text" class="form-control" id="customerId" name="id" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerTitle" class="form-label">Title</label>
+                                <select class="form-select" id="customerTitle" name="taitle" required>
+                                    <option value="">Select Title</option>
+                                    <option value="Mr">Mr</option>
+                                    <option value="Mrs">Mrs</option>
+                                    <option value="Ms">Ms</option>
+                                    <option value="Dr">Dr</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="customerName" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerDob" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="customerDob" name="dob">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerSalary" class="form-label">Salary</label>
+                                <input type="number" class="form-control" id="customerSalary" name="salary" step="0.01">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerAddress" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="customerAddress" name="address">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerCity" class="form-label">City</label>
+                                <input type="text" class="form-control" id="customerCity" name="city">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerProvince" class="form-label">Province</label>
+                                <input type="text" class="form-control" id="customerProvince" name="province">
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerPostalcode" class="form-label">Postal Code</label>
+                                <input type="text" class="form-control" id="customerPostalcode" name="postalcode">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Add Customer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Customer List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="customerTableContainer">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>City</th>
+                                        <th>Salary</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customerTableBody">
+                                    <!-- Customers will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="noCustomersMsg" class="alert alert-info">
+                            No customers found. Add a customer to get started!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+
+            <!-- View Customers Tab -->
+            <div class="tab-pane fade" id="view-customer" role="tabpanel" aria-labelledby="view-customer-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>All Customers</h2>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Customer Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="customerDetailContainer" style="display:none;">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Title</th>
+                                                    <th>Name</th>
+                                                    <th>Date of Birth</th>
+                                                    <th>Salary</th>
+                                                    <th>Address</th>
+                                                    <th>City</th>
+                                                    <th>Province</th>
+                                                    <th>Postal Code</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="customerDetailBody">
+                                                <!-- Customer details will be populated here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div id="noCustomersDetailMsg" class="alert alert-info">
+                                    No customers found. Please add a customer first!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Tab -->
+            <div class="tab-pane fade" id="search" role="tabpanel" aria-labelledby="search-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2>Search Customers</h2>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Search by Customer ID or Name</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" id="searchInput" placeholder="Enter Customer ID or Name...">
+                                    <button class="btn btn-primary" type="button" id="searchBtn">Search</button>
+                                </div>
+                                <div id="searchResultContainer" style="display:none;">
+                                    <div class="alert alert-info">
+                                        <h5 id="searchResultTitle">Search Result</h5>
+                                        <div id="searchResultBody"></div>
+                                    </div>
+                                </div>
+                                <div id="searchNoResultMsg" class="alert alert-warning" style="display:none;">
+                                    No customer found matching your search criteria!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal fade" id="customerModal" tabindex="-1" aria-labelledby="customerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="customerModalLabel">Customer Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalCustomerDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2026 Customer Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+    <script>
+        $(document).ready(function() {
+            loadCustomers();
+            loadCustomerDetails();
+
+            // Add Customer Form Submit
+            $('#addCustomerForm').submit(function(e) {
+                e.preventDefault();
+
+                var customer = {
+                    id: $('#customerId').val(),
+                    taitle: $('#customerTitle').val(),
+                    name: $('#customerName').val(),
+                    dob: $('#customerDob').val() ? new Date($('#customerDob').val()).getTime() : null,
+                    salary: parseFloat($('#customerSalary').val()),
+                    address: $('#customerAddress').val(),
+                    city: $('#customerCity').val(),
+                    province: $('#customerProvince').val(),
+                    postalcode: $('#customerPostalcode').val()
+                };
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/Add-Customer',
+                    data: JSON.stringify(customer),
+                    contentType: 'application/json',
+                    success: function() {
+                        alert('Customer added successfully!');
+                        $('#addCustomerForm')[0].reset();
+                        loadCustomers();
+                        loadCustomerDetails();
+                    },
+                    error: function() {
+                        alert('Error adding customer!');
+                    }
+                });
+            });
+
+            // Search Functionality
+            $('#searchBtn').click(function() {
+                searchCustomer();
+            });
+
+            $('#searchInput').keypress(function(e) {
+                if (e.which == 13) {
+                    searchCustomer();
+                    return false;
+                }
+            });
+        });
+
+        // Load customers for dashboard
+        function loadCustomers() {
+            $.ajax({
+                type: 'GET',
+                url: '/Get-customer',
+                dataType: 'json',
+                success: function(data) {
+                    var tbody = $('#customerTableBody');
+                    tbody.empty();
+
+                    if (data.length === 0) {
+                        $('#noCustomersMsg').show();
+                        $('#customerTableContainer').hide();
+                    } else {
+                        $('#noCustomersMsg').hide();
+                        $('#customerTableContainer').show();
+
+                        $.each(data, function(index, customer) {
+                            var row = '<tr>' +
+                                '<td>' + customer.id + '</td>' +
+                                '<td>' + customer.name + '</td>' +
+                                '<td>' + customer.city + '</td>' +
+                                '<td>$' + (customer.salary ? customer.salary.toFixed(2) : '0.00') + '</td>' +
+                                '</tr>';
+                            tbody.append(row);
+                        });
+                    }
+                },
+                error: function() {
+                    console.log('Error loading customers');
+                }
+            });
+        }
+
+        // Load customer details for view customer tab
+        function loadCustomerDetails() {
+            $.ajax({
+                type: 'GET',
+                url: '/Get-customer',
+                dataType: 'json',
+                success: function(data) {
+                    var tbody = $('#customerDetailBody');
+                    tbody.empty();
+
+                    if (data.length === 0) {
+                        $('#customerDetailContainer').hide();
+                        $('#noCustomersDetailMsg').show();
+                    } else {
+                        $('#customerDetailContainer').show();
+                        $('#noCustomersDetailMsg').hide();
+
+                        $.each(data, function(index, customer) {
+                            var dob = customer.dob ? new Date(customer.dob).toLocaleDateString() : 'N/A';
+                            var row = '<tr>' +
+                                '<td>' + customer.id + '</td>' +
+                                '<td>' + customer.taitle + '</td>' +
+                                '<td>' + customer.name + '</td>' +
+                                '<td>' + dob + '</td>' +
+                                '<td>$' + (customer.salary ? customer.salary.toFixed(2) : '0.00') + '</td>' +
+                                '<td>' + customer.address + '</td>' +
+                                '<td>' + customer.city + '</td>' +
+                                '<td>' + customer.province + '</td>' +
+                                '<td>' + customer.postalcode + '</td>' +
+                                '<td><button class="btn btn-sm btn-info" onclick="showCustomerModal(' + JSON.stringify(customer).replace(/"/g, '&quot;') + ')">View</button></td>' +
+                                '</tr>';
+                            tbody.append(row);
+                        });
+                    }
+                },
+                error: function() {
+                    console.log('Error loading customer details');
+                }
+            });
+        }
+
+        // Show customer details in modal
+        function showCustomerModal(customer) {
+            var dob = customer.dob ? new Date(customer.dob).toLocaleDateString() : 'N/A';
+            
+            var detailsHtml = `
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Customer ID:</strong> ${customer.id}<br>
+                        <strong>Title:</strong> ${customer.taitle}<br>
+                        <strong>Name:</strong> ${customer.name}<br>
+                        <strong>Date of Birth:</strong> ${dob}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Salary:</strong> $${customer.salary ? customer.salary.toFixed(2) : '0.00'}<br>
+                        <strong>Address:</strong> ${customer.address}<br>
+                        <strong>City:</strong> ${customer.city}<br>
+                        <strong>Province:</strong> ${customer.province}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Postal Code:</strong> ${customer.postalcode}
+                    </div>
+                </div>
+            `;
+            
+            $('#modalCustomerDetails').html(detailsHtml);
+            var modal = new bootstrap.Modal(document.getElementById('customerModal'), {});
+            modal.show();
+        }
+
+        // Search customer by ID or Name
+        function searchCustomer() {
+            var searchTerm = $('#searchInput').val().toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                alert('Please enter a search term!');
+                return;
+            }
+
+            $.ajax({
+                type: 'GET',
+                url: '/Get-customer',
+                dataType: 'json',
+                success: function(data) {
+                    var results = data.filter(function(customer) {
+                        return customer.id.toLowerCase().includes(searchTerm) || 
+                               customer.name.toLowerCase().includes(searchTerm);
+                    });
+
+                    if (results.length === 0) {
+                        $('#searchResultContainer').hide();
+                        $('#searchNoResultMsg').show();
+                    } else {
+                        $('#searchNoResultMsg').hide();
+                        $('#searchResultContainer').show();
+
+                        var resultHtml = '<div class="row">';
+                        $.each(results, function(index, customer) {
+                            var dob = customer.dob ? new Date(customer.dob).toLocaleDateString() : 'N/A';
+                            resultHtml += `
+                                <div class="col-md-6 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">${customer.name} (${customer.id})</h6>
+                                            <p class="card-text">
+                                                <strong>Title:</strong> ${customer.taitle}<br>
+                                                <strong>DOB:</strong> ${dob}<br>
+                                                <strong>City:</strong> ${customer.city}<br>
+                                                <strong>Salary:</strong> $${customer.salary ? customer.salary.toFixed(2) : '0.00'}
+                                            </p>
+                                            <button class="btn btn-sm btn-primary" onclick="showCustomerModal('${JSON.stringify(customer).replace(/'/g, "\\'")}')">View Full Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        resultHtml += '</div>';
+                        $('#searchResultBody').html(resultHtml);
+                    }
+                },
+                error: function() {
+                    alert('Error searching customers!');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
